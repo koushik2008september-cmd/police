@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOS Safety Button</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>SOS Safety</h1>
+    <p>Press and hold the button for <strong>3 seconds</strong> in an emergency.</p>
+  </header>
+
+  <main>
+    <section id="sosSection" class="card center">
+      <div class="sos-wrap">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+          <circle id="ringFg" class="ring-fg" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <button id="sosBtn" class="sos-btn" type="button" aria-label="SOS emergency button. Press and hold for 3 seconds.">SOS</button>
+      </div>
+      <p id="holdHint" class="hint">Hold for 3 seconds to send alert</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="callSection" class="card">
+      <h2>Call for help now</h2>
+      <div class="call-row">
+        <a class="call-btn" href="tel:112">112<span>Emergency</span></a>
+        <a class="call-btn" href="tel:100">100<span>Police</span></a>
+        <a class="call-btn" href="tel:1091">1091<span>Women helpline</span></a>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <div class="alert-banner">
+        <strong>SOS ACTIVE</strong>
+        <span id="liveInfo">Sharing live location...</span>
+      </div>
+
+      <div id="shareBox">
+        <h2>Send your live location</h2>
+        <p id="smsInfo" class="muted"></p>
+        <div id="shareButtons" class="share-row"></div>
+        <input id="trackLink" class="link-input" type="text" readonly>
+      </div>
+
+      <h2>Nearby police stations</h2>
+      <div id="map" class="map"></div>
+      <p id="policeStatus" class="muted">Searching...</p>
+      <ul id="policeList" class="police-list"></ul>
+
+      <button id="stopBtn" class="stop-btn" type="button">I'm safe - stop sharing</button>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Settings: your name &amp; emergency contacts</summary>
+        <label for="nameInput">Your name</label>
+        <input id="nameInput" type="text" maxlength="60" placeholder="e.g. Priya">
+        <label for="contactsInput">Emergency contact numbers (comma separated, with country code)</label>
+        <input id="contactsInput" type="text" placeholder="+919876543210, +919812345678">
+        <button id="saveSettings" class="save-btn" type="button">Save</button>
+        <p id="saveMsg" class="muted"></p>
+        <p class="muted">Saved only in this browser.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>This website supports, but does not replace, calling emergency services (112 in India). Location needs HTTPS or localhost and your permission.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
